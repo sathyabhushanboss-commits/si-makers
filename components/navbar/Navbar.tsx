@@ -1,170 +1,214 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState(false);
 
-  const menuItems = [
-    { name: "HOME", path: "/" },
-    { name: "ABOUT", path: "/about" },
-    { name: "COLLECTIONS", path: "/collections" },
-    { name: "STITCHING", path: "/stitching" },
-    { name: "FABRICS", path: "/fabrics" },
-    { name: "TRENDING", path: "/trending" },
-    { name: "CONTACT", path: "/contact" },
+  const navLinks = [
+    { name: "HOME", href: "/" },
+    { name: "ABOUT", href: "/about" },
+    { name: "COLLECTIONS", href: "/collections" },
+    { name: "STITCHING", href: "/stitching" },
+    { name: "ACCESSORIES", href: "/fabrics" },
+    { name: "TRENDING", href: "/trending" },
+    { name: "CONTACT", href: "/contact" },
   ];
 
   return (
-    <nav
-      className="
-      w-full
-      border-b
-      border-[#D4AF37]/20
-      bg-black/90
-      backdrop-blur-md
-      sticky
-      top-0
-      z-50
-    "
-    >
-      {/* TOP BAR */}
-      <div
-        className="
-        h-[90px]
-        flex
-        items-center
-        justify-between
-        px-[5%]
-      "
-      >
+    <header className="w-full bg-black border-b border-[#D4AF37]/20 sticky top-0 z-50">
+      <nav className="max-w-[1600px] mx-auto h-[90px] flex items-center justify-between px-4 lg:px-10">
+        
         {/* LOGO */}
-        <Link href="/">
-          <h1
-            className="
-            text-3xl
-            text-[#D4AF37]
-            heading-font
-            tracking-[5px]
-            cursor-pointer
-          "
-          >
-            SI MAKERS
-          </h1>
+        <Link href="/" className="flex items-center gap-4">
+          
+          {/* LOGO IMAGE */}
+          <div className="w-[55px] lg:w-[65px] shrink-0">
+            <Image
+              src="/logo.png"
+              alt="SI Makers"
+              width={65}
+              height={65}
+              priority
+              className="w-full h-auto object-contain"
+            />
+          </div>
+
+          {/* LOGO TEXT */}
+          <div className="leading-none">
+            <h1
+              className="
+                text-[#D4AF37]
+                text-[26px]
+                lg:text-[40px]
+                font-semibold
+                tracking-[6px]
+              "
+            >
+              SI MAKERS
+            </h1>
+
+            <p
+              className="
+                text-[#D4AF37]
+                text-[10px]
+                lg:text-[14px]
+                tracking-[8px]
+                mt-2
+              "
+            >
+              DESIGNERS FOR MENS
+            </p>
+          </div>
         </Link>
 
         {/* DESKTOP MENU */}
         <ul
           className="
-          hidden
-          lg:flex
-          gap-8
-          text-sm
-          tracking-[2px]
-        "
+            hidden
+            lg:flex
+            items-center
+            gap-10
+            text-white
+            text-[13px]
+            tracking-[2px]
+            font-medium
+          "
         >
-          {menuItems.map((item) => (
-            <Link
-              href={item.path}
-              key={item.name}
-            >
-              <li
+          {navLinks.map((item) => (
+            <li key={item.name}>
+              <Link
+                href={item.href}
                 className="
-                hover:text-[#D4AF37]
-                duration-300
-                cursor-pointer
-              "
+                  relative
+                  hover:text-[#D4AF37]
+                  transition-all
+                  duration-300
+
+                  after:absolute
+                  after:left-0
+                  after:-bottom-2
+                  after:h-[1px]
+                  after:w-0
+                  after:bg-[#D4AF37]
+                  after:transition-all
+                  after:duration-300
+
+                  hover:after:w-full
+                "
               >
                 {item.name}
-              </li>
-            </Link>
+              </Link>
+            </li>
           ))}
         </ul>
 
-        {/* DESKTOP BUTTON */}
+        {/* BOOK BUTTON */}
         <button
           className="
-          hidden
-          lg:block
-          gold-button
-          px-5
-          py-3
-          rounded-md
-          font-semibold
-        "
+            hidden
+            lg:flex
+            items-center
+            justify-center
+
+            h-[48px]
+            px-8
+
+            rounded-full
+
+            bg-[#D4AF37]
+            text-black
+
+            font-semibold
+            text-sm
+            tracking-[1px]
+
+            hover:bg-[#E6C35C]
+            hover:scale-105
+
+            transition-all
+            duration-300
+          "
         >
           BOOK NOW
         </button>
 
-        {/* MOBILE ICON */}
+        {/* MOBILE MENU BUTTON */}
         <button
-          onClick={() => setOpen(!open)}
-          className="
-          lg:hidden
-          text-[#D4AF37]
-        "
+          onClick={() => setMobileMenu(!mobileMenu)}
+          className="lg:hidden text-[#D4AF37]"
         >
-          {open ? <X size={30} /> : <Menu size={30} />}
+          {mobileMenu ? <X size={30} /> : <Menu size={30} />}
         </button>
-      </div>
+      </nav>
 
       {/* MOBILE MENU */}
-      {open && (
+      {mobileMenu && (
         <div
           className="
-          lg:hidden
-          bg-black
-          border-t
-          border-[#D4AF37]/20
-          px-[5%]
-          pb-8
-        "
+            lg:hidden
+            bg-black
+            border-t
+            border-[#D4AF37]/20
+            px-6
+            py-8
+          "
         >
           <ul
             className="
-            flex
-            flex-col
-            gap-6
-            pt-6
-            text-sm
-            tracking-[2px]
-          "
+              flex
+              flex-col
+              gap-6
+              text-white
+              tracking-[2px]
+              text-sm
+            "
           >
-            {menuItems.map((item) => (
-              <Link
-                href={item.path}
-                key={item.name}
-                onClick={() => setOpen(false)}
-              >
-                <li
+            {navLinks.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileMenu(false)}
                   className="
-                  hover:text-[#D4AF37]
-                  duration-300
-                  cursor-pointer
-                "
+                    hover:text-[#D4AF37]
+                    transition-all
+                    duration-300
+                  "
                 >
                   {item.name}
-                </li>
-              </Link>
+                </Link>
+              </li>
             ))}
           </ul>
 
+          {/* MOBILE BUTTON */}
           <button
             className="
-            gold-button
-            mt-8
-            w-full
-            py-4
-            rounded-md
-            font-semibold
-          "
+              mt-8
+              w-full
+              h-[52px]
+
+              rounded-full
+
+              bg-[#D4AF37]
+              text-black
+
+              font-semibold
+              tracking-[1px]
+
+              hover:bg-[#E6C35C]
+
+              transition-all
+              duration-300
+            "
           >
             BOOK NOW
           </button>
         </div>
       )}
-    </nav>
+    </header>
   );
 }
