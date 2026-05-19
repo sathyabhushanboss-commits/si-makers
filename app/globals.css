@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #D4AF37;
+  --black: #0A0A0A;
+  --dark: #121212;
+  --soft: #1E1E1E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--black);
+  color: white;
+  font-family: var(--font-poppins);
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.gold-border {
+  border: 1px solid var(--gold);
+}
+
+.luxury-bg {
+  background: linear-gradient(
+    to right,
+    #0A0A0A,
+    #1A1A1A
+  );
+}
+
+.section-padding {
+  padding: 80px 5%;
+}
+
+.container-custom {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.heading-font {
+  font-family: var(--font-cinzel);
+}
+
+.gold-button {
+  background: #D4AF37;
+  color: black;
+  transition: 0.3s;
+}
+
+.gold-button:hover {
+  background: white;
+}
+
+.outline-gold-button {
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  transition: 0.3s;
+}
+
+.outline-gold-button:hover {
+  background: #D4AF37;
+  color: black;
+}
