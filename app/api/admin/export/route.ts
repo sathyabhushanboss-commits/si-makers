@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   try {
+    // FETCH LEADS
     const leads = await prisma.lead.findMany({
       orderBy: {
         createdAt: "desc",
@@ -19,18 +20,28 @@ export async function GET() {
     ];
 
     // CSV ROWS
-    const rows = leads.map((lead) => [
-      lead.name,
-      lead.phone,
-      lead.whatsapp,
-      lead.email,
-      lead.collection,
-      lead.createdAt,
-    ]);
+    const rows = leads.map(
+      (lead: {
+        name: string;
+        phone: string;
+        whatsapp: string;
+        email: string;
+        collection: string;
+        createdAt: Date;
+      }) => [
+        lead.name,
+        lead.phone,
+        lead.whatsapp,
+        lead.email,
+        lead.collection,
+        lead.createdAt.toISOString(),
+      ]
+    );
 
     // COMBINE CSV
     const csvContent = [
       headers.join(","),
+
       ...rows.map((row) =>
         row.join(",")
       ),
@@ -39,9 +50,11 @@ export async function GET() {
     // RETURN CSV FILE
     return new Response(csvContent, {
       status: 200,
+
       headers: {
         "Content-Type":
           "text/csv",
+
         "Content-Disposition":
           'attachment; filename="si-makers-leads.csv"',
       },
