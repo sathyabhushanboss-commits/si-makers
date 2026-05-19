@@ -330,7 +330,13 @@ export default async function OutfitDetailsPage({
           "
           >
             {relatedOutfits.map(
-              (item) => (
+              (item: {
+                id: string;
+                title: string;
+                imageUrl: string;
+                price: string;
+                collection: string;
+              }) => (
                 <Link
                   href={`/collections/${item.id}`}
                   key={item.id}
