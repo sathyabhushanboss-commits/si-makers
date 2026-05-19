@@ -40,12 +40,12 @@ export async function GET() {
 
     // COMBINE CSV
     const csvContent = [
-      headers.join(","),
+  headers.join(","),
 
-      ...rows.map((row) =>
-        row.join(",")
-      ),
-    ].join("\n");
+  ...rows.map((row: string[]) =>
+    row.join(",")
+  ),
+].join("\n");
 
     // RETURN CSV FILE
     return new Response(csvContent, {
