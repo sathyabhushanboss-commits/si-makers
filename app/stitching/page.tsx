@@ -44,7 +44,8 @@ export default function StitchingPage() {
 
       {/* HERO SECTION */}
       <section className="relative flex items-center justify-center overflow-hidden pt-[140px]">
-        
+
+        {/* BACKGROUND */}
         <div className="absolute inset-0 bg-black" />
 
         {/* GOLD GLOW */}
